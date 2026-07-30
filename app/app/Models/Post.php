@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Override;
 
 class Post extends Model
 {
@@ -13,5 +14,11 @@ class Post extends Model
     public function author(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    #[Override]
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
     }
 }
